@@ -76,6 +76,10 @@ jobs:
             libx11-dev libxcursor-dev libxi-dev libxrandr-dev libgl1-mesa-dev \
             libfontconfig1-dev
       - uses: actions/checkout@v7
+      - name: Install unzip (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: choco install unzip -y --no-progress
       - name: Install Aseprite
         shell: bash
         run: |
